@@ -28,8 +28,8 @@ Imports:
     viridis,
     ggrepel,
     scales
-URL: https://github.com/Richard-Packer/Deep-PheWAS
-BugReports: https://github.com/Richard-Packer/Deep-PheWAS/issues
+URL: https://github.com/Richard-Packer/DeepPheWAS
+BugReports: https://github.com/Richard-Packer/DeepPheWAS/issues
 Suggests: 
     testthat (>= 3.0.0),
     R.utils,

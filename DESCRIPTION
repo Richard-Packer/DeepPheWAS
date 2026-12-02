@@ -31,5 +31,7 @@ Imports:
 URL: https://github.com/Richard-Packer/Deep-PheWAS
 BugReports: https://github.com/Richard-Packer/Deep-PheWAS/issues
 Suggests: 
-    testthat (>= 3.0.0)
+    testthat (>= 3.0.0),
+    R.utils,
+    bit64
 Config/testthat/edition: 3

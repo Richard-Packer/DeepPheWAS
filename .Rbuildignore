@@ -6,3 +6,6 @@ _config.yml
 cran-comments.md
 ^CRAN-SUBMISSION$
 ^tools$
+^\.github$
+^\.gitattributes$
+^CLAUDE\.md$

@@ -1,0 +1,43 @@
+# Runs R CMD check, which includes the testthat tests, on every push and
+# pull request. R 4.3.1 matches the RAP Docker image (rocker/r-ver:4.3.1)
+# and the ALICE R module; "release" catches problems with current packages.
+name: R-CMD-check
+
+on:
+  push:
+    branches-ignore: ["gh-pages"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  R-CMD-check:
+    runs-on: ubuntu-latest
+    name: R ${{ matrix.r }}
+    strategy:
+      fail-fast: false
+      matrix:
+        r: ["4.3.1", "release"]
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+      R_KEEP_PKG_SOURCE: yes
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: ${{ matrix.r }}
+          use-public-rspm: true
+
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: any::rcmdcheck
+          needs: check
+
+      - uses: r-lib/actions/check-r-package@v2
+        with:
+          args: 'c("--no-manual", "--as-cran")'
+          error-on: '"warning"'
+          upload-snapshots: true

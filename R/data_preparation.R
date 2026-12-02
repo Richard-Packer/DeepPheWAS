@@ -181,7 +181,7 @@ data_preparation_R <- function(min_data,
       # data
       cancer_reg_data <- tab_data %>%
         dplyr::select(1,tidyselect::matches("^40006-")) %>%
-        dplyr::mutate_all(dplyr::na_if,"") %>%
+        dplyr::mutate_if(is.character, dplyr::na_if,"") %>%
         tidyr::pivot_longer(c(2:length(colnames(.))),names_to = "type",values_to = "code") %>%
         tibble::rowid_to_column() %>%
         tidyr::drop_na() %>%
@@ -382,7 +382,7 @@ data_preparation_R <- function(min_data,
     HES <- HESIN_diag
     HES_dates <- HESIN_table %>%
       dplyr::select(.data$eid, .data$ins_index, .data$epistart,.data$admidate) %>%
-      dplyr::na_if("") %>%
+      dplyr::mutate_if(is.character, dplyr::na_if,"") %>%
       dplyr::mutate(dated=ifelse((is.na(.data$epistart)==T & is.na(.data$admidate)==T), NA,ifelse(is.na(.data$epistart)==T, .data$admidate, .data$epistart))) %>%
       dplyr::mutate(dates=lubridate::dmy(.data$dated)) %>%
       dplyr::select(.data$eid, .data$ins_index, .data$dates) %>%
@@ -391,7 +391,7 @@ data_preparation_R <- function(min_data,
     HES_all <- HES %>%
       dplyr::left_join(HES_dates) %>%
       tidyr::drop_na(.data$dates) %>%
-      dplyr::mutate_all(dplyr::na_if,"") %>%
+      dplyr::mutate_if(is.character, dplyr::na_if,"") %>%
       dplyr::select(-.data$diag_icd9_nb,-.data$diag_icd10_nb,-.data$arr_index) %>%
       dplyr::filter(!.data$eid %in% exclusions) %>%
       dplyr::mutate(diag_icd10= ifelse(nchar(.data$diag_icd10) > 4, (stringr::str_extract(.data$diag_icd10, "^.{4}")), .data$diag_icd10),
